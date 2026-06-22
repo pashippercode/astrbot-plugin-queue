@@ -6,6 +6,10 @@ from typing import Dict, List, Optional, Set, Tuple
 from astrbot.api.star import Context, Star, register
 from astrbot.api.event import filter, AstrMessageEvent
 from astrbot.api import logger
+from pathlib import Path
+DATA_DIR = Path(__file__).resolve().parent / "data" / "plugin_data" / "astrbot-plugin-queue"
+DATA_FILE = DATA_DIR / "queue.json"
+
 
 CST = timezone(timedelta(hours=8))
 TIME_FMT = "%H:%M"
@@ -468,14 +472,31 @@ class QueueManagerRewrite(Star):
     def _usage_reply(self, usage: str) -> str:
         return f"参数格式错误\n{usage}\n\n发送 /排队帮助 查看完整帮助"
 
+        
     async def on_loaded(self):
+
+    
         try:
-            raw = await self.get_kv_data("queue_data", None)
+
+        
+            if DATA_FILE.exists():
+
+            
+                raw = DATA_FILE.read_text(encoding="utf-8")
+
+            
             if raw:
+
                 store.from_dict(json.loads(raw))
+
                 logger.info("queue: 数据已加载")
+
+        
         except Exception as e:
+
             logger.error(f"queue: 加载队列数据失败: {e}")
+
+
 
     async def terminate(self):
         try:
@@ -486,7 +507,11 @@ class QueueManagerRewrite(Star):
 
     async def _save(self):
         try:
-            await self.put_kv_data("queue_data", json.dumps(store.to_dict(), ensure_ascii=False))
+            DATA_DIR.mkdir(parents=True, exist_ok=True)
+            DATA_FILE.write_text(
+                json.dumps(store.to_dict(), ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
         except Exception as e:
             logger.error(f"queue: 保存失败: {e}")
 
