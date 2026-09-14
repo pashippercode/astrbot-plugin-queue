@@ -1,6 +1,13 @@
-name: astrbot-plugin-queue
-display_name: 队列管理插件
-desc: 用于管理排队系统的插件，支持创建队列、修改人数、查询等功能
-version: 0.1.0
+name: astrbot_plugin_queue
+display_name: 排队管理插件
+short_desc: 排队队列管理（本地队列，无 nearcade 联动）
+desc: 本地排队队列插件：创建/删除队列与别名、人数上报（+N / -N / =N / -p）、报名/擦卡/踢卡/退队、j 类后缀查询、每日定时清空、按群隔离。队列语义移植自 Koishi 侧的本地队列实现，已剥离 nearcade 联动。
+version: 0.2.0
 author: Lavendaxy
-repo: "https://github.com/pashippercode/astrbot-plugin-queue"
+repo: https://github.com/pashippercode/astrbot-plugin-queue
+astrbot_version: ">=4.9.2"
+tags:
+  - queue
+  - 排队
+  - 舞萌
+license: AGPL-3.0

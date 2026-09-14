@@ -1,0 +1,25 @@
+{
+  "clear_time": {
+    "type": "string",
+    "description": "每日自动清空队列的时间（HH:mm，24 小时制）",
+    "hint": "默认 02:00，与 Koishi 侧行为一致。改了之后也可以随时用 /修改清空队列时间 覆盖（按群独立）",
+    "default": "02:00"
+  },
+  "group_scoped": {
+    "type": "bool",
+    "description": "队列按群隔离",
+    "hint": "开启后每个群各自维护队列，互不影响；关闭则所有群共用一份队列（旧 0.1.0 行为）",
+    "default": true
+  },
+  "default_queue": {
+    "type": "string",
+    "description": "默认队列名（/报名、/擦卡、/踢卡、退队 省略队列名时使用）",
+    "hint": "留空时：该群只有一个队列就自动用它；有多个队列会提示你指定",
+    "default": ""
+  },
+  "max_lines_per_message": {
+    "type": "int",
+    "description": "单条消息最多处理的行数（多行人数上报）",
+    "default": 8
+  }
+}
